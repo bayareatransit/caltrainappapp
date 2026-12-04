@@ -1,0 +1,7 @@
+---
+import { ArrowUpRight, GitBranch } from '@lucide/astro';
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+---
+<footer class="footer wrap"><a class="brand" href={home ? '#' : '/'}><span class="brand-icon"><span aria-hidden="true">🚆</span></span>Caltrain<span class="brand-accent">AppApp</span></a><p>Powered by unearned confidence and a relentless commitment to having a platform.</p><div class="footer-links"><a href="/status/"><span class="status-dot"></span> System status</a><a href="https://www.ferryappapp.com/" target="_blank" rel="noopener noreferrer">Inspired by FerryAppApp <ArrowUpRight size={13}/></a><a href="https://www.caltrain.com/" target="_blank" rel="noopener noreferrer">Actual Caltrain information <ArrowUpRight size={13}/></a><a href="https://github.com/bayareatransit/caltrainappapp" target="_blank" rel="noopener noreferrer"><GitBranch size={14}/> Source code</a></div><small>© {new Date().getFullYear()} CaltrainAppApp · v2.0.0-electrified-FINAL(3) · An independent, satirical directory. Not affiliated with Caltrain or the listed apps.<br/>No trains were made faster in the making of this website.</small><span class="footer-tag">PLEASE STAND BEHIND THE YELLOW LINE OF DISRUPTION.</span><code class="footer-todo">{'<!-- TODO: ask legal if we can say “disrupt” this many times -->'}</code></footer>

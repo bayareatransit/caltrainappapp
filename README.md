@@ -38,14 +38,16 @@ To inspect the deployment without uploading: `npm run build && npx cf deploy dis
 
 ## What actually works
 
-- Eight real Caltrain app links, with platform filters and text search.
+- Ten real Caltrain app links (nine, if you count Caltrain Companion once), with platform filters and text search.
+- Launch dates from Apple and a few quotes in the apps’ own words, plus an out-of-service list of apps that are gone from the App Store.
 - Personal favorites saved in localStorage, with a favorites filter.
 - Random app discovery, mobile navigation, FAQ accordions, and extra slop mode.
+- A satirical status page at `/status/` and a “This page is delayed” 404 page.
 - App submissions open the questionnaire in `.github/ISSUE_TEMPLATE/submit-app.yml`.
 - Local app-concept generator and an explicitly canned parody assistant.
 - Keyboard focus, reduced-motion support, mobile layouts, and safe rendering of chat text.
 
-The marketing metrics, testimonial, and pricing are satire. No live transit predictions, billing, tracking cookies, or actual AI API are used. This project is independent of Caltrain and the listed apps. App descriptions and platform listings were checked against the linked official websites/App Store listings on December 3, 2026.
+The marketing metrics, testimonial, and pricing are satire. No live transit predictions, billing, tracking cookies, or actual AI API are used. This project is independent of Caltrain and the listed apps. App descriptions are jokes. Platform listings, launch dates, quotes and retired apps were checked against the linked official websites, App Store listings and Apple’s lookup API on December 3, 2026.
 
 The `ws` override keeps the Cloudflare development tooling’s transitive WebSocket dependency on the patched 8.23+ release.
 

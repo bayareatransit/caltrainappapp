@@ -1,0 +1,22 @@
+---
+import { ArrowUpRight, Sparkles, Menu } from '@lucide/astro';
+
+// On the home page, section links are in-page anchors and the slop toggle is available.
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+const onStatus = Astro.url.pathname.startsWith('/status');
+const links = [
+ ['Platform', `${base}#registry`],
+ ['Solutions', `${base}#features`],
+ ['Pricing', `${base}#pricing`],
+ ['Resources', `${base}#faq`],
+ ['Status', '/status/'],
+];
+---
+<nav class="nav"><div class="nav-inner">
+ <a class="brand" href={home ? '#' : '/'}><span class="brand-icon"><span aria-hidden="true">🚆</span></span>Caltrain<span class="brand-accent">AppApp</span><sup>BETA</sup></a>
+ <div class="nav-links" id="navigation">{links.map(([label, href]) => <a href={href} aria-current={label === 'Status' && onStatus ? 'page' : undefined}>{label}</a>)}</div>
+ <div class="nav-actions">{home && <button class="icon-button" id="slop-toggle" aria-label="Turn on extra slop" title="More slop"><Sparkles size={20}/></button>}<a class="button small" href={`${base}#submit`}>Submit your app <ArrowUpRight size={15}/></a><button class="icon-button mobile-menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><Menu size={22}/></button></div>
+</div></nav>
+<script src="../scripts/nav.ts"></script>

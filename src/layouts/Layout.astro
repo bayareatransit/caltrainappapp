@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+}
+const { title, description, ogTitle = title, ogDescription = description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>{title}</title>
+ <meta name="description" content={description} />
+ <meta name="theme-color" content="#13090e" />
+ <meta property="og:title" content={ogTitle} />
+ <meta property="og:description" content={ogDescription} />
+ <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+</head>
+<body>
+ <a class="skip-link" href="#main">Skip to content</a>
+ <slot />
+ {import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"4c398d9ad79c40e0b4aa02036ac4247a"}'></script>}
+</body>
+</html>

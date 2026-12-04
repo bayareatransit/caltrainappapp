@@ -1,0 +1,18 @@
+---
+import { ArrowRight, Activity, Construction } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<Layout title="404: Page delayed | CaltrainAppApp" description="This page is running late. Estimated arrival: unknown.">
+ <SiteNav />
+ <main id="main" class="not-found wrap">
+  <span class="badge"><Construction size={14}/> SERVICE ALERT</span>
+  <h1 class="gradient-text">404</h1>
+  <h2>This page is delayed.</h2>
+  <p>The page you wanted may be held at a previous station, single-tracking somewhere near Gilroy, or it may never have existed. Estimated arrival: unknown.</p>
+  <div class="hero-actions"><a class="button" href="/">Back to the platform <ArrowRight size={18}/></a><a class="button secondary" href="/status/"><Activity size={17}/> Check system status</a></div>
+  <p class="fine-print">Please stand behind the yellow line while we look for it.</p>
+ </main>
+ <SiteFooter />
+</Layout>
